@@ -3,56 +3,165 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f9fd">
-  <meta name="description" content="Google Antigravity 保姆级中文实战教程：12 章步骤、18 条可复制 Prompt、7 天入门计划、两个完整项目路径、权限安全与 GitHub Pages 部署。AI 酋长 Andy 独立开源编写。">
+  <meta name="theme-color" content="#091327">
+  <meta name="description" content="选择静态落地页或岗位筛选工具，从安装、任务书编写到浏览器验收。含 12 章独立教程、18 条指令与 7 天练习，非 Google 官方。">
   <meta name="author" content="AI 酋长 Andy">
   <link rel="canonical" href="https://aipmandy.github.io/antigravity-guide/">
-  <meta property="og:type" content="website"><meta property="og:title" content="Antigravity 保姆级实战教程 · AI 酋长 Andy"><meta property="og:description" content="从第一个 Agent 到一个真正上线的 AI 产品。12 章 · 18 Prompt · 7 天计划 · 免费 PDF。">
+  <meta property="og:type" content="website"><meta property="og:title" content="Antigravity 实战教程 · 跟着 Agent 做网页和小工具｜Andy"><meta property="og:description" content="选择静态落地页或岗位筛选工具，从安装、任务书编写到浏览器验收。含 12 章独立教程、18 条指令与 7 天练习，非 Google 官方。">
   <meta property="og:url" content="https://aipmandy.github.io/antigravity-guide/">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="text/plain" href="https://aipmandy.github.io/antigravity-guide/llms.txt" title="llms.txt">
-  <title>Antigravity 保姆级实战教程｜AI 酋长 Andy</title>
+  <title>Antigravity 实战教程 · 跟着 Agent 做网页和小工具｜Andy</title>
   <link rel="stylesheet" href="./style.css">
   <script type="application/ld+json">{{ schema_json|safe }}</script>
   <script defer src="./app.js"></script>
+<meta property="og:image" content="https://aipmandy.github.io/antigravity-guide/field-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Antigravity 实战教程 · 跟着 Agent 做网页和小工具｜Andy">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:title" content="Antigravity 实战教程 · 跟着 Agent 做网页和小工具｜Andy">
+<meta name="twitter:description" content="选择静态落地页或岗位筛选工具，从安装、任务书编写到浏览器验收。含 12 章独立教程、18 条指令与 7 天练习，非 Google 官方。">
+<meta name="twitter:image" content="https://aipmandy.github.io/antigravity-guide/field-cover.png">
 </head>
 <body>
-  <a class="skip" href="#main">跳转到主要内容</a>
-  <header class="site-header">
-    <div class="shell topbar">
-      <a class="identity" href="#top" aria-label="回到首页"><span class="logo-mark" aria-hidden="true">A<span>G</span></span><span class="identity-word">ANTIGRAVITY <strong>FIELD GUIDE</strong></span></a>
-      <nav class="desktop-nav" aria-label="主要导航"><a href="#roadmap">入门路线</a><a href="#lessons">全部教程</a><a href="#cases">实战项目</a><a href="#prompts">提示词库</a><a href="#about">关于作者</a></nav>
-      <a class="header-cta" href="https://github.com/AIPMAndy/antigravity-guide" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-      <button id="menuToggle" class="menu-toggle" type="button" aria-controls="mobileNav" aria-expanded="false" aria-label="打开导航菜单"><span></span><span></span><span></span></button>
-    </div>
-    <nav id="mobileNav" class="mobile-nav" aria-label="移动端导航" hidden><a href="#roadmap">入门路线</a><a href="#lessons">全部教程</a><a href="#cases">实战项目</a><a href="#prompts">提示词库</a><a href="#about">关于作者</a></nav>
-  </header>
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="shell hero-grid">
-        <div class="hero-content">
-          <span class="eyebrow"><span class="tiny-dot"></span> FREE · OPEN SOURCE · 2026 EDITION</span>
-          <p class="hero-kicker">Google Antigravity 中文开源实战手册</p>
-          <h1>把想法交给 Agent。<br><em>把结果握在自己手里。</em></h1>
-          <p class="hero-text">零基础也能跟着做。从第一次启动，到开发、调试、测试，再到 GitHub Pages 公开上线。不是空谈 AI，而是<strong>每一步都有文件、测试和验收标准。</strong></p>
-          <div class="hero-actions"><a class="btn btn-primary" href="#roadmap">从零开始 <span aria-hidden="true">↗</span></a><a class="btn btn-light" href="./pdf/antigravity-guide.pdf" download>免费下载 PDF <span aria-hidden="true">↓</span></a></div>
-          <div class="hero-trust"><span class="avatar-chip">A</span><div><strong>AI 酋长 Andy</strong><small>独立撰写 · 非 Google 官方 · 最后核查 2026.11.23</small></div></div>
-        </div>
-        <div class="hero-visual" aria-label="课程流程示意图">
-          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-          <div class="device-card"><div class="device-top"><span class="device-lights"><i></i><i></i><i></i></span><span>antigravity / first-project</span><span class="device-status">WORKFLOW DEMO</span></div>
-            <div class="device-body"><div class="tree-column"><div class="tree-head">PROJECT FILES</div><div class="tree-row">▾ &nbsp;my-first-product</div><div class="tree-row indent active-file"><span class="file-dot"></span> index.html</div><div class="tree-row indent">◇ &nbsp;style.css</div><div class="tree-row indent">◇ &nbsp;app.js</div><div class="tree-row indent">◫ &nbsp;README.md</div></div>
-              <div class="flow-column"><div class="flow-label">AGENT WORKFLOW <span>ILLUSTRATION</span></div><div class="flow-step"><span class="flow-index">01</span><div><strong>理解需求</strong><small>Goal · Constraints · Acceptance</small></div><span class="flow-check">✓</span></div><div class="flow-step"><span class="flow-index">02</span><div><strong>生成代码</strong><small>Files · Diff · Review</small></div><span class="flow-check">✓</span></div><div class="flow-step"><span class="flow-index">03</span><div><strong>浏览器验收</strong><small>Mobile · Console · Tests</small></div><span class="flow-check">✓</span></div><div class="flow-terminal">$ verification <span>PASS</span><br><span class="cmd-muted">3 checks verified · review changes before deploy</span></div></div></div>
-            <div class="device-bottom"><span class="badge-mini"><i></i> HUMAN IN CONTROL</span><span>SPEC → BUILD → VERIFY → SHIP</span></div></div>
-          <div class="floating-pill">✦ <span>可验证的 AI 工作流</span></div>
-          <div class="floating-square">↗</div>
-        </div>
-      </div>
-      <div class="shell metrics"><div><strong>12</strong><span>章节循序渐进</span></div><div><strong>18</strong><span>条可复制 Prompt</span></div><div><strong>02</strong><span>完整项目路径</span></div><div><strong>07</strong><span>天上手路线</span></div></div>
-    </section>
-    <section class="ribbon"><div class="shell ribbon-inner"><span>THE PRINCIPLE</span><p>先验证问题，再删减需求，然后优化、加速、自动化。<strong>AI 负责执行，人负责判断。</strong></p><a href="#method" aria-label="了解五步方法">了解方法 <span aria-hidden="true">↗</span></a></div></section>
+<a class="book-skip" href="#main"><span class="cn-text" lang="zh-CN">跳到正文</span><span class="en-text" lang="en">Skip to content</span></a>
+<header class="book-bar">
+  <div class="book-in">
+    <a class="book-brand" href="#top"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 17L12 3l9 14M5 20l7-11 7 11M9 20l3-5 3 5"/></svg>Antigravity</a>
+    <nav class="book-links" data-zh-label="主导航" data-en-label="Main navigation" aria-label="主导航"><a href="#roadmap"><span class="cn-text" lang="zh-CN">7 天路线</span><span class="en-text" lang="en">Plan (ZH)</span></a><a href="#lessons"><span class="cn-text" lang="zh-CN">12 章教程</span><span class="en-text" lang="en">Lessons (ZH)</span></a><a href="#cases"><span class="cn-text" lang="zh-CN">实战项目</span><span class="en-text" lang="en">Projects (ZH)</span></a><a href="#prompts"><span class="cn-text" lang="zh-CN">指令库</span><span class="en-text" lang="en">Prompts (ZH)</span></a><a href="#about"><span class="cn-text" lang="zh-CN">关于作者</span><span class="en-text" lang="en">About Andy</span></a><a class="en-text" lang="en" href="#field-index">Project lessons</a>
+      <a class="en-text" lang="en" href="#exercises">Exercises</a>
+      <a class="en-text" lang="en" href="#edition">Chinese edition</a>
+      <a class="en-text" lang="en" href="#andy-links">Contact</a></nav>
+    <div class="book-utilities">
 
-    <section class="section-shell" id="roadmap"><div class="shell"><div class="section-eyebrow">01 / GET STARTED</div><div class="section-heading"><div><h2>7 天，从零走到上线。</h2><p>每天一个具体成果；不需要先买昂贵课程。</p></div><div class="progress-widget"><div class="progress-donut" id="progressRing" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressValue">0%</span></div><div><strong>你的学习进度</strong><small id="progressSubtitle" aria-live="polite">还没开始 · 现在就能打卡</small></div></div></div>
+      <button class="book-lang" type="button" data-title="Antigravity field guide · Two projects with an agent" data-description="Choose a landing page or a job filter. Learn to plan the work, set limits and check the result in a browser." lang="en" aria-label="EN · Switch to English"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="cn-text" lang="zh-CN">EN</span><span class="en-text" lang="en">中文</span></button>
+      <button class="book-menu" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileNav"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    </div>
+  </div>
+  <nav class="book-more" id="mobileNav" data-zh-label="手机导航" data-en-label="Mobile navigation" aria-label="手机导航" hidden><a href="#roadmap"><span class="cn-text" lang="zh-CN">7 天路线</span><span class="en-text" lang="en">Plan (ZH)</span></a><a href="#lessons"><span class="cn-text" lang="zh-CN">12 章教程</span><span class="en-text" lang="en">Lessons (ZH)</span></a><a href="#cases"><span class="cn-text" lang="zh-CN">实战项目</span><span class="en-text" lang="en">Projects (ZH)</span></a><a href="#prompts"><span class="cn-text" lang="zh-CN">指令库</span><span class="en-text" lang="en">Prompts (ZH)</span></a><a href="#about"><span class="cn-text" lang="zh-CN">关于作者</span><span class="en-text" lang="en">About Andy</span></a><a class="en-text" lang="en" href="#field-index">Project lessons</a>
+      <a class="en-text" lang="en" href="#exercises">Exercises</a>
+      <a class="en-text" lang="en" href="#edition">Chinese edition</a>
+      <a class="en-text" lang="en" href="#andy-links">Contact</a>
+    <a href="./pdf/antigravity-guide.pdf" download><span class="cn-text" lang="zh-CN">下载中文 PDF</span><span class="en-text" lang="en">Download PDF (Chinese)</span></a>
+    <a href="https://github.com/AIPMAndy/antigravity-guide" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+</header>
+<div class="book-pop" role="status" aria-live="polite"></div>
+<dialog class="manual-copy" aria-labelledby="copy-title">
+  <form method="dialog"><p id="copy-title"><span class="cn-text" lang="zh-CN">浏览器无法自动复制。已选中文字，长按或按 ⌘/Ctrl + C 复制。</span><span class="en-text" lang="en">Automatic copy is unavailable. Press and hold, or use ⌘/Ctrl + C to copy the selection.</span></p>
+  <textarea readonly data-zh-label="手动复制内容" data-en-label="Text to copy" aria-label="手动复制内容"></textarea><button class="action"><span class="cn-text" lang="zh-CN">完成</span><span class="en-text" lang="en">Done</span></button></form>
+</dialog>
+<main id="main">
+  <section class="desk" id="top" aria-labelledby="hero-title">
+    <div class="book-in spread">
+  <div>
+    <div class="folio">GOOGLE ANTIGRAVITY　 /　 <span class="cn-text" lang="zh-CN">独立实战教程</span><span class="en-text" lang="en">INDEPENDENT GUIDE</span></div>
+    <h1 id="hero-title"><span class="cn-text" lang="zh-CN">跟着 Agent<br><em>做第一个项目</em></span><span class="en-text" lang="en">Build with<br><em>Antigravity</em></span></h1>
+    <p class="dek"><span class="cn-text" lang="zh-CN">从空目录到浏览器验收。选一个作品，点亮路线上的任意一站，直接进入对应章节。</span><span class="en-text" lang="en">Start in an empty folder and finish with a browser test. Pick a project and select any point on its orbit.</span></p>
+    <div class="choices missions"><button type="button" aria-pressed="true"><span class="cn-text" lang="zh-CN">静态落地页</span><span class="en-text" lang="en">Landing page</span></button><button type="button" aria-pressed="false"><span class="cn-text" lang="zh-CN">岗位筛选器</span><span class="en-text" lang="en">Job filter</span></button></div>
+    <div class="run"><a class="action" href="#roadmap"><span class="cn-text" lang="zh-CN">开始 7 天练习</span><span class="en-text" lang="en">7-day plan (ZH)</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="ghost" href="./pdf/antigravity-guide.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg><span class="cn-text" lang="zh-CN">下载 PDF</span><span class="en-text" lang="en">PDF (ZH)</span></a></div>
+  </div>
+  <div class="flight">
+    <div class="telemetry"><span id="project-name">01 / LANDING PAGE</span><span>4 <span class="cn-text" lang="zh-CN">个步骤</span><span class="en-text" lang="en">STOPS</span></span></div>
+    <div class="orbit-map" role="group" data-zh-label="选择项目步骤" data-en-label="Pick a step" aria-label="选择项目步骤"><svg class="planet" viewBox="0 0 510 320" aria-hidden="true">
+<defs>
+ <radialGradient id="atmo" cx=".34" cy=".34" r=".7"><stop stop-color="#7dd2ff"/><stop offset=".39" stop-color="#526eed"/><stop offset=".82" stop-color="#273878"/><stop offset="1" stop-color="#070e28"/></radialGradient>
+ <radialGradient id="light"><stop stop-color="#375ffa" stop-opacity=".6"/><stop offset="1" stop-color="#375ffa" stop-opacity="0"/></radialGradient>
+</defs>
+<g fill="#eaf3ff"><circle cx="280" cy="161" r="0.6" opacity="0.56"/><circle cx="273" cy="154" r="1.7" opacity="0.19"/><circle cx="390" cy="223" r="0.6" opacity="0.15"/><circle cx="413" cy="55" r="1" opacity="0.65"/><circle cx="111" cy="261" r="1.7" opacity="0.85"/><circle cx="79" cy="241" r="0.6" opacity="0.03"/><circle cx="216" cy="32" r="0.6" opacity="0.50"/><circle cx="83" cy="65" r="0.6" opacity="0.70"/><circle cx="149" cy="173" r="1.7" opacity="0.34"/><circle cx="430" cy="122" r="1" opacity="0.27"/><circle cx="7" cy="292" r="1" opacity="0.63"/><circle cx="180" cy="223" r="0.6" opacity="0.20"/><circle cx="407" cy="311" r="1" opacity="0.03"/><circle cx="49" cy="147" r="1.7" opacity="0.29"/><circle cx="254" cy="59" r="0.6" opacity="0.23"/><circle cx="504" cy="168" r="1" opacity="0.53"/><circle cx="163" cy="220" r="0.6" opacity="0.77"/><circle cx="400" cy="188" r="1" opacity="0.42"/><circle cx="162" cy="0" r="1.7" opacity="0.91"/><circle cx="327" cy="207" r="1" opacity="0.43"/><circle cx="132" cy="79" r="1" opacity="0.19"/><circle cx="288" cy="114" r="1.7" opacity="0.93"/><circle cx="84" cy="114" r="0.6" opacity="0.16"/><circle cx="479" cy="297" r="1.7" opacity="0.69"/><circle cx="291" cy="270" r="1.7" opacity="0.98"/><circle cx="200" cy="295" r="1" opacity="0.77"/><circle cx="366" cy="6" r="1" opacity="0.53"/><circle cx="21" cy="48" r="0.6" opacity="0.03"/><circle cx="1" cy="171" r="1" opacity="0.90"/><circle cx="331" cy="307" r="1" opacity="0.51"/><circle cx="430" cy="224" r="0.6" opacity="0.93"/><circle cx="467" cy="299" r="0.6" opacity="0.48"/><circle cx="110" cy="36" r="1.7" opacity="0.60"/><circle cx="101" cy="124" r="1" opacity="0.03"/><circle cx="504" cy="275" r="1" opacity="0.04"/><circle cx="314" cy="10" r="1.7" opacity="0.31"/><circle cx="498" cy="203" r="1.7" opacity="0.42"/><circle cx="354" cy="118" r="1" opacity="0.32"/><circle cx="393" cy="63" r="1.7" opacity="0.05"/><circle cx="98" cy="67" r="0.6" opacity="0.93"/><circle cx="54" cy="69" r="0.6" opacity="0.26"/><circle cx="99" cy="67" r="1.7" opacity="0.64"/><circle cx="216" cy="22" r="0.6" opacity="0.56"/><circle cx="480" cy="44" r="1" opacity="0.82"/><circle cx="5" cy="142" r="1.7" opacity="0.62"/><circle cx="425" cy="62" r="0.6" opacity="0.83"/><circle cx="49" cy="194" r="1.7" opacity="0.77"/><circle cx="233" cy="293" r="1.7" opacity="0.33"/><circle cx="204" cy="154" r="1" opacity="0.48"/><circle cx="96" cy="65" r="0.6" opacity="0.66"/><circle cx="212" cy="112" r="1.7" opacity="0.31"/><circle cx="101" cy="17" r="0.6" opacity="0.40"/><circle cx="48" cy="171" r="1" opacity="0.04"/><circle cx="273" cy="315" r="0.6" opacity="0.22"/><circle cx="341" cy="175" r="1.7" opacity="0.15"/><circle cx="389" cy="284" r="0.6" opacity="0.68"/><circle cx="404" cy="20" r="0.6" opacity="0.44"/><circle cx="74" cy="316" r="1" opacity="0.37"/><circle cx="53" cy="27" r="0.6" opacity="0.02"/><circle cx="30" cy="76" r="0.6" opacity="0.39"/><circle cx="20" cy="229" r="1" opacity="0.72"/><circle cx="85" cy="58" r="0.6" opacity="0.67"/><circle cx="39" cy="281" r="0.6" opacity="0.42"/><circle cx="449" cy="176" r="1.7" opacity="0.07"/><circle cx="430" cy="287" r="1" opacity="0.18"/><circle cx="120" cy="168" r="1" opacity="0.40"/><circle cx="277" cy="276" r="1.7" opacity="0.34"/><circle cx="408" cy="176" r="0.6" opacity="0.86"/><circle cx="84" cy="249" r="1.7" opacity="0.09"/><circle cx="115" cy="307" r="0.6" opacity="0.85"/><circle cx="350" cy="158" r="1" opacity="0.82"/><circle cx="39" cy="123" r="1" opacity="0.56"/><circle cx="454" cy="244" r="1" opacity="0.64"/><circle cx="455" cy="267" r="1" opacity="0.46"/><circle cx="455" cy="207" r="0.6" opacity="0.30"/><circle cx="506" cy="140" r="0.6" opacity="0.38"/><circle cx="461" cy="180" r="1" opacity="0.18"/><circle cx="423" cy="164" r="1.7" opacity="0.63"/><circle cx="91" cy="279" r="1" opacity="0.85"/><circle cx="36" cy="30" r="1.7" opacity="0.64"/><circle cx="52" cy="170" r="1" opacity="0.86"/><circle cx="78" cy="120" r="1" opacity="0.30"/><circle cx="80" cy="146" r="1.7" opacity="0.77"/><circle cx="160" cy="175" r="1" opacity="0.07"/><circle cx="21" cy="306" r="0.6" opacity="0.54"/><circle cx="4" cy="239" r="1" opacity="0.54"/><circle cx="307" cy="315" r="1" opacity="0.70"/><circle cx="374" cy="177" r="1" opacity="0.16"/><circle cx="31" cy="233" r="1" opacity="0.82"/><circle cx="343" cy="119" r="1" opacity="0.09"/></g>
+<circle cx="260" cy="165" r="160" fill="url(#light)"/>
+<g stroke="#799aff" stroke-width="1" transform="rotate(-20 260 165)" fill="none">
+<ellipse cx="260" cy="165" rx="231" ry="63"/><ellipse cx="260" cy="165" rx="216" ry="57" opacity=".35" stroke-dasharray="2 5"/></g>
+<circle cx="260" cy="165" r="100" fill="url(#atmo)" stroke="#90d5ff"/>
+<g fill="none" stroke="#fbffff" stroke-opacity=".33" stroke-width=".8"><ellipse cx="260" cy="165" rx="10" ry="100" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="165" rx="20" ry="100" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="165" rx="30" ry="100" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="165" rx="40" ry="100" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="165" rx="50" ry="100" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="165" rx="60" ry="100" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="165" rx="70" ry="100" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="165" rx="80" ry="100" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="165" rx="90" ry="100" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="165" rx="100" ry="100" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="75" rx="43.6" ry="8.3" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="90" rx="66.1" ry="12.6" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="105" rx="80.0" ry="15.2" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="120" rx="89.3" ry="17.0" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="135" rx="95.4" ry="18.1" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="150" rx="98.9" ry="18.8" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="165" rx="100.0" ry="19.0" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="180" rx="98.9" ry="18.8" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="195" rx="95.4" ry="18.1" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="210" rx="89.3" ry="17.0" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="225" rx="80.0" ry="15.2" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="240" rx="66.1" ry="12.6" transform="rotate(-20 260 165)"/><ellipse cx="260" cy="255" rx="43.6" ry="8.3" transform="rotate(-20 260 165)"/></g>
+<path d="M29 165a231 63 0 1 0 462 0" fill="none" stroke="#c0eaff" stroke-width="2" transform="rotate(-20 260 165)"/>
+<path d="M0 299h510M17 0v320M493 0v320" stroke="#b6cdff" opacity=".12" stroke-dasharray="4 3"/>
+</svg><button class="waypoint" type="button" aria-pressed="false">01</button><button class="waypoint" type="button" aria-pressed="false">02</button><button class="waypoint" type="button" aria-pressed="true">03</button><button class="waypoint" type="button" aria-pressed="false">04</button></div>
+    <div class="checkpoint">
+      <div aria-live="polite"><h2 id="station-title"></h2><p id="station-note"></p></div>
+      <a href="#chapter-05" id="open-station"><span class="cn-text" lang="zh-CN">去学习</span><span class="en-text" lang="en">Read (ZH)</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</div>
+  </section>
+  <div class="colophon" id="andy-links">
+    <div class="book-in">
+      <span class="byline"><b>Andy</b> <span class="cn-text" lang="zh-CN">独立编写</span><span class="en-text" lang="en">Independent guide</span></span>
+      <button class="book-wechat" type="button"><span class="cn-text" lang="zh-CN">微信 AIPMAndy</span><span class="en-text" lang="en">WeChat AIPMAndy</span> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> <span class="cn-text" lang="zh-CN">复制</span><span class="en-text" lang="en">Copy</span></button>
+      <a href="https://x.com/AIPMAndy" target="_blank" rel="noopener noreferrer">X @AIPMAndy ↗</a>
+      <a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer"><span class="cn-text" lang="zh-CN">个人官网</span><span class="en-text" lang="en">Andy’s site</span> ↗</a>
+      <a href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer"><span class="cn-text" lang="zh-CN">公司官网</span><span class="en-text" lang="en">Company</span> ↗</a>
+      <a href="https://github.com/AIPMAndy/antigravity-guide" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <button type="button" class="book-share"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 15l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3m-4-10 3-3a5 5 0 0 1 7 7l-3 3"/></svg><span class="cn-text" lang="zh-CN">分享链接</span><span class="en-text" lang="en">Share</span></button>
+    </div>
+  </div>
+  <section class="lessons-en en-text" lang="en" id="field-index">
+      <div class="book-in">
+        <div>
+          <div class="folio">ENGLISH EDITION</div><h2>Project lessons</h2>
+          <label for="index-search">Search lessons</label>
+          <div class="query-row"><input id="index-search" type="search" autocomplete="off" placeholder="Try browser or project"><button type="button" id="index-clear">Clear</button></div>
+          <span role="status" id="index-tally"></span>
+          <a class="try-check" href="#practice-check">Try it here · Test a job filter ↓</a>
+        </div>
+        <div><div id="index-results"></div><button id="index-more" type="button" hidden>Show all</button></div>
+      </div>
+    </section>
+  <section class="lessons-en en-text" lang="en" id="exercises">
+        <div class="book-in"><div class="folio">PRACTICE NOTES / ANDY</div><h2>Your first project, step by step</h2><section class="quiz-box" id="practice-check" tabindex="-1" aria-labelledby="check-title">
+          <div>
+            <div class="folio">INTERACTIVE EXERCISE</div>
+            <h3 id="check-title">Test a job filter</h3>
+            <p>A job board matches the search term anywhere in the title or city, ignoring case. Use the ten fictional jobs below as your test set.</p><span class="example-lines">Designer · Milan
+Data analyst · Lima
+Editor · Oslo
+Data engineer · Paris
+Writer · Milan
+Researcher · Rome
+Data lead · Osaka
+Producer · Bern
+Developer · Lima
+Planner · Tokyo</span>
+            <p class="hint">Predict the counts for two searches and a reset. A clear filter should show every job.</p>
+          </div>
+          <form autocomplete="off" method="dialog" aria-labelledby="check-title">
+            <label>Matches for “DATA”<input type="number" step="any" min="0" name="term" inputmode="decimal" required></label><label>Matches for “Madrid”<input type="number" step="any" min="0" name="empty" inputmode="decimal" required></label><label>Jobs visible after Clear<input type="number" step="any" min="0" name="all" inputmode="decimal" required></label>
+            <div class="answer"><button class="action" type="submit">Check answer</button><button type="reset">Start over</button></div>
+            <p class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+            <div><a class="to-index" href="#field-index">↑ Back to English index</a></div>
+          </form>
+        </section>
+        <article class="practice">
+          <div><span class="folio">01</span><h3>Scope the workspace</h3></div>
+          <div><p>Create a new folder with a fictional README. Ask the agent to list the files it can see and propose a plan. Stop before writing files or installing anything.</p><button type="button" data-lesson-copy><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> Copy exercise</button></div>
+          <a href="#chapter-02">Read in Chinese ↗</a></article>
+<article class="practice">
+          <div><span class="folio">02</span><h3>Write a testable brief</h3></div>
+          <div><p>Describe the intended visitor, the one thing they should be able to do, the allowed files and the checks you will run. Ask the agent to identify missing information before writing code.</p><button type="button" data-lesson-copy><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> Copy exercise</button></div>
+          <a href="#chapter-03">Read in Chinese ↗</a></article>
+<article class="practice">
+          <div><span class="folio">03</span><h3>Build a small job filter</h3></div>
+          <div><p>Create ten fictional roles with a title, skills and location. Filter by keyword, show the match count and provide a way to clear the filter. Keep the dataset local.</p><button type="button" data-lesson-copy><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> Copy exercise</button></div>
+          <a href="#chapter-06">Read in Chinese ↗</a></article>
+<article class="practice">
+          <div><span class="folio">04</span><h3>Review the result</h3></div>
+          <div><p>Check a narrow screen, a wide screen, an empty query and a search with no matches. Record the expected and actual result for each test, plus one step to reproduce any failure.</p><button type="button" data-lesson-copy><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> Copy exercise</button></div>
+          <a href="#chapter-08">Read in Chinese ↗</a></article>
+<article class="practice">
+          <div><span class="folio">05</span><h3>Prepare a handoff</h3></div>
+          <div><p>Write down the entry file, startup steps, known limitations and how to undo the changes. Ask someone else to open the project from those instructions before sharing it.</p><button type="button" data-lesson-copy><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> Copy exercise</button></div>
+          <a href="#chapter-11">Read in Chinese ↗</a></article>
+<a href="#field-index" class="end-index">↑ Back to English index</a>
+</div>
+      </section>
+      <div id="edition" class="source-nag en-text" lang="en">
+        <div class="book-in"><p>The full reference, original exercises and PDF are in Chinese.</p><a href="#roadmap">Open Chinese reference <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+      </div>
+  <div class="original-source" lang="zh-CN">
+    <div class="read-return en-text" lang="en"><span>Chinese original</span><a href="#field-index">↑ English index</a></div>
+<section class="section-shell" id="roadmap"><div class="shell"><div class="section-eyebrow">01 / GET STARTED</div><div class="section-heading"><div><h2>7 天，从零走到上线。</h2><p>每天一个具体成果；不需要先买昂贵课程。</p></div><div class="progress-widget"><div class="progress-donut" id="progressRing" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressValue">0%</span></div><div><strong>你的学习进度</strong><small id="progressSubtitle" aria-live="polite">还没开始 · 现在就能打卡</small></div></div></div>
       <div class="roadmap-grid">{% for day,title,desc in plan %}<label class="day-card"><input class="day-checkbox" type="checkbox" data-key="day-{{ day }}" aria-label="第 {{ day }} 天：{{ title }} 完成"><span class="day-number">DAY {{ day }}</span><span class="day-check" aria-hidden="true">✓</span><strong>{{ title }}</strong><span class="day-desc">{{ desc }}</span></label>{% endfor %}</div>
       <div class="roadmap-footer"><p><span class="tag-dot"></span> 进度仅保存在本机浏览器。更换设备前请手动导出备份。</p><div class="mini-actions"><button id="exportProgress" class="text-btn" type="button">导出进度 JSON ↓</button><button id="importProgress" class="text-btn" type="button">导入进度 ↑</button><input type="file" id="progressFile" accept="application/json,.json" hidden><button id="resetProgress" class="text-btn danger" type="button" disabled>清空打卡</button><button id="undoProgress" class="text-btn" type="button" hidden>撤销进度修改</button></div></div>
     </div></section>
@@ -87,8 +196,9 @@
     <section class="section-shell faq-section" id="faq"><div class="shell faq-grid"><div><div class="section-eyebrow">08 / FAQ</div><h2>关于 Antigravity，<br>你可能还想问。</h2><p>把产品承诺和实践建议分开，界面与额度如有变化以官方信息为准。</p></div><div>{% for question,answer in faq %}<details class="faq-item"><summary>{{ question }}<span aria-hidden="true">＋</span></summary><p>{{ answer }}</p></details>{% endfor %}</div></div></section>
 
     <section class="about-section" id="about"><div class="shell"><div class="about-inner"><div class="about-symbol">A<span>✳</span></div><div><div class="about-eyebrow">ABOUT THE AUTHOR</div><h2>把 AI 真正变成你的生产力。</h2><p>我是<strong> AI 酋长 Andy</strong>，做 AI 产品化、个人 IP 与企业增长。网站、课程和 Prompt 免费开放。如果你希望有人陪你把项目从想法做到可交付，可以了解我的实战咨询与 AI 陪跑服务。</p><p class="about-disclosure">商业服务为自愿选择，不影响免费教程使用；本站独立创作，与 Google 不存在官方合作或背书关系。</p><div class="about-actions"><a class="btn btn-white" href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">访问我的官网 ↗</a><a class="btn btn-outline" href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">了解 AI 陪跑 ↗</a><a class="btn btn-outline" href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">星觉科技 ↗</a><button id="wechatCopy" class="btn btn-outline" type="button">复制微信 AIPMAndy</button></div></div></div></div></section>
-  </main>
-  <footer><div class="shell footer-grid"><div><a class="identity" href="#top"><span class="logo-mark" aria-hidden="true">A<span>G</span></span><span class="identity-word">ANTIGRAVITY <strong>FIELD GUIDE</strong></span></a><p>学习产品思维，交付真实结果。<br>独立中文开源教程 · AI 酋长 Andy</p></div><div><strong>继续学习</strong><a href="#roadmap">7 天计划</a><a href="#lessons">12 章教程</a><a href="#prompts">Prompt 库</a></div><div><strong>外部链接</strong><a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity</a><a href="https://github.com/AIPMAndy/antigravity-guide" target="_blank" rel="noopener noreferrer">GitHub 仓库</a><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">Andy 官网</a></div></div><div class="shell footer-bottom"><span>© 2026 AI 酋长 Andy · 基于公开资料的独立教程</span><span>本文内容核查：2026-11-23 · MIT License · 不含跟踪脚本</span></div></footer>
+  </div>
+</main>
+  <footer lang="zh-CN" class="book-end"><div class="shell footer-grid"><div><a class="identity" href="#top"><span class="logo-mark" aria-hidden="true">A<span>G</span></span><span class="identity-word">ANTIGRAVITY <strong>FIELD GUIDE</strong></span></a><p>学习产品思维，交付真实结果。<br>独立中文开源教程 · AI 酋长 Andy</p></div><div><strong>继续学习</strong><a href="#roadmap">7 天计划</a><a href="#lessons">12 章教程</a><a href="#prompts">Prompt 库</a></div><div><strong>外部链接</strong><a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity</a><a href="https://github.com/AIPMAndy/antigravity-guide" target="_blank" rel="noopener noreferrer">GitHub 仓库</a><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">Andy 官网</a></div></div><div class="shell footer-bottom"><span>© 2026 AI 酋长 Andy · 基于公开资料的独立教程</span><span>本文内容核查：2026-11-23 · MIT License · 不含跟踪脚本</span></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

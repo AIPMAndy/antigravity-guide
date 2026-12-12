@@ -71,11 +71,341 @@
   fields.forEach(field=>field.addEventListener('input',()=>{if(output&&signature()!==snapshot){invalidate();showStatus('输入已修改，请重新生成任务书。');}}));
   document.getElementById('generatePrompt').addEventListener('click',()=>{const goal=document.getElementById('genGoal').value.trim(),outcome=document.getElementById('genOutcome').value.trim(),rules=document.getElementById('genRules').value.trim();if(!goal||!outcome||!rules){invalidate();showStatus('请补齐目标、验收和限制条件。');fields.find(x=>!x.value.trim())?.focus({preventScroll:true});return;}output=`你是负责项目交付的工程师。请遵循“先审查、再规划、最小改动、执行验证、回顾交付”的流程。\n\n【1. 用户与目标】\n${goal}\n\n【2. 验收标准】\n${outcome}\n\n【3. 限制与禁止动作】\n${rules}\n\n【4. 输入与输出】\n先盘点当前目录与已有依赖，列出实际会读写的文件，并补充我尚未说明的输入输出。\n\n【5. 执行规则】\n在我确认前只读分析，不执行未知脚本、联网、删除、提交、发布或接触秘密。每次只修改明确相关文件，给出可审查 diff。\n\n【6. 交付与证明】\n提供启动命令、测试步骤、实际执行结果、截图/日志证据、未验证项与回滚方法。如果条件不足，停止并说明缺失信息。`;snapshot=signature();document.getElementById('genOutput').textContent=output;result.hidden=false;copyGenerated.disabled=false;showStatus('任务书已生成，可复制。');});
   copyGenerated.addEventListener('click',()=>{if(!output||signature()!==snapshot){invalidate();showStatus('输入已修改，请重新生成任务书。');return;}copyText(output);});
-  const toggle=document.getElementById('menuToggle'),menu=document.getElementById('mobileNav');
-  const setMenu=open=>{menu.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'关闭导航菜单':'打开导航菜单');};
-  toggle.addEventListener('click',()=>setMenu(menu.hidden));
-  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!menu.hidden){setMenu(false);toggle.focus({preventScroll:true});}});
-  if(window.matchMedia){window.matchMedia('(min-width:781px)').addEventListener('change',event=>{if(event.matches)setMenu(false);});}
   // No analytics, API requests, cookies, or remote storage in this site.
+})();
+
+
+/* Bilingual task reader. The share link only carries the selected public example. */
+;(() => {
+  'use strict';
+  const one = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const root = document.documentElement;
+  const langKey = 'antigravity-guide.language';
+  const params = new URLSearchParams(location.search);
+  let saved = '';
+  try { saved = localStorage.getItem(langKey) } catch {}
+  const requested = params.get('lang');
+  const valid = lang => ['zh', 'en'].includes(lang);
+  let english = valid(requested) ? requested === 'en' : valid(saved) ? saved === 'en' :
+      !/^zh(?:-|$)/i.test(navigator.language || 'zh');
+  const t = (zh, en) => english ? en : zh;
+  const current = new Map();
+  const pick = (key, options) => {
+    const index = options.indexOf(params.get(key));
+    return index < 0 ? 0 : index;
+  };
+  const status = one('.book-pop');
+  let delay;
+  function say(message) {
+    status.textContent = message;
+    clearTimeout(delay);
+    delay = setTimeout(() => { status.textContent = '' }, 3000);
+  }
+  const manual = one('.manual-copy');
+  async function copy(value, result) {
+    try {
+      await navigator.clipboard.writeText(value);
+      say(result || t('已复制，可直接粘贴','Copied to clipboard'));
+    } catch {
+      const field = manual.querySelector('textarea');
+      field.value = value;
+      field.rows = value.length < 50 ? 1 : 5;
+      if (!manual.open) manual.showModal();
+      field.focus();
+      field.select();
+    }
+  }
+  function choose(selector,fn) {
+    const items = all(selector);
+    return items.map((item,i) => {
+      item.addEventListener('click', () => {
+        items.forEach((el,j) => el.setAttribute('aria-pressed', String(j===i)));
+        fn(i);
+      });
+      return item;
+    });
+  }
+  const lang = one('.book-lang');
+  const menu = one('.book-more');
+  const toggle = one('.book-menu');
+  function openMenu(show) {
+    menu.hidden = !show;
+    menu.classList.toggle('open', show);
+    toggle.setAttribute('aria-expanded', String(show));
+    toggle.querySelector('path').setAttribute('d', show ? 'M5 5l14 14M5 19L19 5' : 'M3 7h18M3 12h18M3 17h18');
+    toggle.setAttribute('aria-label',show ? t('关闭菜单','Close menu') : t('打开菜单','Open menu'));
+  }
+  toggle.addEventListener('click', () => openMenu(menu.hidden));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      openMenu(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!toggle.contains(event.target) && !menu.hidden) openMenu(false);
+    const wx = event.target.closest('.book-wechat, [data-copy-wechat], [data-wechat], [data-copy="wechat"], [data-copy="AIPMAndy"], #wechatCopy');
+    if (wx) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      copy('AIPMAndy', t('已复制微信号 AIPMAndy','WeChat ID copied · AIPMAndy'));
+    }
+  },true);
+  document.addEventListener('focusin', e => {
+    if (!menu.hidden && !one('.book-bar').contains(e.target)) openMenu(false);
+  });
+  matchMedia('(min-width:1024px)').addEventListener('change', () => openMenu(false));
+  one('.book-share').addEventListener('click', () => {
+    const address = new URL(document.querySelector('link[rel="canonical"]').href);
+    current.forEach((value,key) => address.searchParams.set(key,value));
+    address.searchParams.set('lang', t('zh','en'));
+    copy(address.href,t('已复制分享链接','Share link copied'));
+  });
+  all('[data-lesson-copy]').forEach(button => button.addEventListener('click', () => {
+    copy(button.closest('.practice').querySelector('p').innerText);
+  }));
+  function showTarget(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (id==='edition' || el.closest('.original-source,.book-end')) root.classList.add('show-source');
+    if (el.matches('details')) el.open = true;
+    const detail = el.querySelector('details.lesson-detail');
+    if (detail) detail.open = true;
+    const trigger = el.querySelector('.team-trigger');
+    if (trigger?.getAttribute('aria-expanded') === 'false') trigger.click();
+  }
+  document.addEventListener('click',event => {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor) showTarget(anchor.hash.slice(1));
+  });
+  window.addEventListener('hashchange',() => showTarget(location.hash.slice(1)));
+  function jumpTo(id) {
+    showTarget(id);
+    const node = document.getElementById(id);
+    if (!node) return;
+    if (location.hash !== '#'+id) location.hash = id;
+    node.tabIndex = -1;
+    node.focus({preventScroll:true});
+    node.scrollIntoView({block:'start'});
+  }
+  const waypoints = [
+  [
+    "01",
+    "安装与启动",
+    "Launch",
+    "只打开空白练习目录，先确认文件访问范围。",
+    "Open a clean practice folder and confirm the file access scope."
+  ],
+  [
+    "03",
+    "写任务书",
+    "Plan",
+    "写出目标、材料和限制，定义一次可检查的结果。",
+    "Specify the goal, inputs, limits and one testable outcome."
+  ],
+  [
+    "05",
+    "做一个落地页",
+    "Build a page",
+    "用虚构信息做静态页面，手机上能读完并找到联系入口。",
+    "Use fictional content. Make the contact link easy to reach on a phone."
+  ],
+  [
+    "08",
+    "浏览器验收",
+    "Verify",
+    "检查窄屏、键盘和空状态，记录每一步的实际结果。",
+    "Check small screens, keyboard access and empty states. Record the outcome."
+  ],
+  [
+    "06",
+    "做一个筛选工具",
+    "Build a filter",
+    "用十条模拟岗位测试关键词、无结果提示和清空操作。",
+    "Test keyword matches, empty results and reset with ten sample job posts."
+  ]
+];
+
+  const routes = ['page','filter'];
+  const stops = ['launch','plan','build','test'];
+  let project = pick('project',routes);
+  let step = stops.includes(params.get('step')) ? pick('step',stops) : 2;
+  const mission = choose('.missions button', i => {project=i;step=2;renderTask()});
+  const pins = choose('.waypoint',i => {step=i;renderTask()});
+  function renderTask() {
+    current.set('project',routes[project]);
+    current.set('step',stops[step]);
+    mission.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===project)));
+    one('#project-name').textContent = ['01 / LANDING PAGE','02 / JOB FILTER'][project];
+    const route = [waypoints[0],waypoints[1],waypoints[project ? 4 : 2],waypoints[3]];
+    pins.forEach((b,i) => {
+      b.setAttribute('aria-pressed',String(step===i));
+      b.setAttribute('aria-label',b.textContent.trim() + ' · ' + t(route[i][1],route[i][2]));
+    });
+    const [id,zh,en,note,explanation] = route[step];
+    one('#station-title').textContent = id + '  /  ' + t(zh,en);
+    one('#station-note').textContent = t(note,explanation);
+    one('#open-station').href = '#chapter-' + id;
+  }
+  one('#open-station').addEventListener('click', () => {
+    if (!one('#lessonReset').hidden) one('#lessonReset').click();
+  });
+
+  // The companion index points to the same roles, chapter IDs and templates as the full edition.
+  const entries = [
+  [
+    "First launch",
+    "Start in a clean practice folder and confirm which files the agent can see. Stop before installing software or opening unrelated files."
+  ],
+  [
+    "Workspace boundaries",
+    "List files that may be read, those that may be edited and those outside the task. Define the process for requesting additional access."
+  ],
+  [
+    "Write a task brief",
+    "Draft a TASK.md with audience, outcome, inputs, restrictions, tests and handoff criteria. List missing details before starting."
+  ],
+  [
+    "Read a codebase",
+    "Identify the entry point, key modules and dependencies of a sample project. Cite paths without running unfamiliar scripts."
+  ],
+  [
+    "Landing page",
+    "Build a local page for a fictional résumé service. Explain who it serves and how to make contact. Test at 375 px and keep it unpublished."
+  ],
+  [
+    "Job filter",
+    "Use ten sample job postings to build a keyword filter. Show the result count, handle zero matches and provide a reset button."
+  ],
+  [
+    "Reproduce a bug",
+    "Document expected and actual behavior. Create a small failing test and propose the minimal fix. Wait for review before editing."
+  ],
+  [
+    "Browser checks",
+    "Test keyboard navigation, a small screen and an empty search. Record what you expected and what actually happened for each case."
+  ],
+  [
+    "Sensitive information",
+    "Check that your materials contain no real client records or secrets. Review dependencies and identify how to undo the change."
+  ],
+  [
+    "GitHub Pages",
+    "Verify relative links and the publishing folder. Draft a checklist for testing and rollback. Stop before publication."
+  ],
+  [
+    "Project handoff",
+    "Write a README with startup steps, checks, known limitations and maintenance ownership. Ask someone to try it from a clean folder."
+  ],
+  [
+    "Monthly project",
+    "Choose a user need and a measurable outcome. Build a small example, request feedback and record which change helped."
+  ]
+];
+  const finder = one('#index-search');
+  const list = one('#index-results');
+  const more = one('#index-more');
+  const tally = one('#index-tally');
+  let limit = 5;
+  function node(tag, text) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    return element;
+  }
+  function renderIndex() {
+    const query = finder.value.trim().toLowerCase();
+    const hits = entries.map(([title,brief],index)=>({title,brief,index})).filter(row =>
+      (row.title+' '+row.brief).toLowerCase().includes(query)
+    );
+    const fragment = document.createDocumentFragment();
+    hits.slice(0,limit).forEach(({title,brief,index}) => {
+      const detail = document.createElement('details');
+      const n = String(index+1).padStart(2,'0');
+      const heading = node('summary',title);
+      heading.prepend(node('span',n));
+      const intro = node('p',brief);
+      const action = node('button','Copy exercise');
+      action.type='button';
+      action.addEventListener('click',() => copy(title+'\n\n'+brief));
+      const original = node('a','Full version in Chinese ↗');
+      original.href='#chapter-'+n;
+      original.addEventListener('click',()=>{if(!one('#lessonReset').hidden)one('#lessonReset').click()});
+      detail.append(heading,intro,action,original);
+      fragment.append(detail);
+    });
+    list.replaceChildren(fragment);
+    tally.textContent = hits.length ? hits.length + ' of ' + entries.length : 'No matches. Try a shorter term.';
+    more.hidden = hits.length <= limit;
+    more.textContent = 'Show all '+hits.length;
+  }
+  finder.addEventListener('input',()=>{limit=5;renderIndex()});
+  one('#index-clear').addEventListener('click',()=>{
+    finder.value='';
+    limit=5;
+    renderIndex();
+    finder.focus();
+  });
+  more.addEventListener('click',()=>{
+    limit=entries.length;
+    renderIndex();
+    list.querySelectorAll('summary')[5]?.focus();
+  });
+  renderIndex();
+
+  // This exercise runs entirely on this page, including feedback and reset.
+  const checkForm = one('#practice-check form');
+  const result = checkForm.querySelector('.feedback');
+  checkForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const v = Object.fromEntries(new FormData(checkForm));
+    const matches = Number(v.term)===3 && Number(v.empty)===0 && Number(v.all)===10;
+    result.textContent = matches ? "Correct. The three data roles match. Madrid returns no results, and Clear restores all ten jobs. These are three acceptance tests for the filter." : "Try again. Check titles as well as cities. A search with no matches differs from clearing the search.";
+    if (result.getBoundingClientRect().bottom > innerHeight) result.scrollIntoView({block:'nearest'});
+  });
+  checkForm.addEventListener('input', () => { result.textContent = '' });
+  checkForm.addEventListener('reset', () => {
+    result.textContent = '';
+    checkForm.querySelector('input,select').focus();
+  });
+  all('.to-index,.end-index,.read-return a').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      link.closest('dialog')?.close();
+      jumpTo('field-index');
+    });
+  });
+
+  const title = document.title;
+  const desc = one('meta[name="description"]');
+  const summary = desc.content;
+  function localize() {
+    root.lang = t('zh-CN','en');
+    lang.lang = t('en','zh-CN');
+    lang.setAttribute('aria-label',t('EN · Switch to English','中文 · 切换到中文'));
+    document.title = t(title,lang.dataset.title);
+    desc.content = t(summary,lang.dataset.description);
+    openMenu(false);
+    all('[data-zh-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.zhLabel,el.dataset.enLabel)));
+    renderTask();
+  }
+  lang.addEventListener('click', () => {
+    english = !english;
+    const code = t('zh','en');
+    try { localStorage.setItem(langKey,code) } catch {}
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang',code);
+      try {history.replaceState(history.state,'',url)} catch {}
+    }
+    root.classList.toggle('show-source',!!one('.original-source') && scrollY > one('.colophon').offsetTop);
+    localize();
+  });
+  localize();
+  if (location.hash) requestAnimationFrame(() => {
+    const id = location.hash.slice(1);
+    showTarget(id);
+    document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'});
+  });
 })();

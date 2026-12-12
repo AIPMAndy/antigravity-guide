@@ -19,7 +19,7 @@ def main():
     with server() as url, sync_playwright() as p:
         browser=p.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
         for width,scheme,reduce in [(360,'light','reduce'),(390,'dark','no-preference'),(1280,'light','no-preference')]:
-            ctx=browser.new_context(viewport={'width':width,'height':844},color_scheme=scheme,reduced_motion=reduce,accept_downloads=True)
+            ctx=browser.new_context(locale='zh-CN',viewport={'width':width,'height':844},color_scheme=scheme,reduced_motion=reduce,accept_downloads=True)
             page=ctx.new_page();errors=[];page.on('pageerror',lambda err:errors.append(str(err)))
             page.goto(url,wait_until='load')
             assert page.locator('article.lesson-card:visible').count()==12
