@@ -2,10 +2,10 @@
 
 # Google Antigravity 保姆级实战教程
 
-**AI 酋长 Andy 独立开源中文实战手册**  
+**AI酋长Andy 独立开源中文实战手册**  
 **12 章 · 18 条 Prompt · 7 天路线 · 2 个项目路径 · 免费 PDF · 可互动网站**
 
-[**在线网站（需先启用 GitHub Pages）**](https://aipmandy.github.io/antigravity-guide/) · [**PDF 电子书**](docs/pdf/antigravity-guide.pdf) · [**7 天上手**](START-HERE.md) · [**全部教程**](guides/) · [**Prompt 库**](prompts/README.md) · [**AI 酋长 Andy 官网**](https://metaver.vip/)
+[**在线网站（需先启用 GitHub Pages）**](https://aipmandy.github.io/antigravity-guide/) · [**PDF 电子书**](docs/pdf/antigravity-guide.pdf) · [**7 天上手**](START-HERE.md) · [**全部教程**](guides/) · [**Prompt 库**](prompts/README.md) · [**AI酋长Andy 官网**](https://metaver.vip/)
 
 </div>
 
@@ -86,7 +86,7 @@ python3 -m http.server 8000 --directory docs
 - 不推荐购买第三方账号、不教绕过地区/平台规则、不允许在公开仓库上传密码、Tokens、客户敏感信息。
 - 个人版免费额度、具体模型与支持地区随产品更新变化，请以官方定价与账号实际界面为准。
 - 代码使用 MIT License，Google 与 GitHub 的商标归各自权利人。
-- **服务说明（广告）**：AI 酋长 Andy 自愿提供 AI 产品咨询、AI 陪跑与增长相关服务；使用免费教程不需要购买服务。个人微信 **`AIPMAndy`** · [官网](https://metaver.vip/) · [服务](https://metaver.vip/services)。
+- **服务说明（广告）**：AI酋长Andy 自愿提供 AI 产品咨询、AI 陪跑与增长相关服务；使用免费教程不需要购买服务。个人微信 **`AIPMAndy`** · [官网](https://metaver.vip/) · [服务](https://metaver.vip/services)。
 
 ## 社区反馈
 
@@ -94,7 +94,7 @@ python3 -m http.server 8000 --directory docs
 
 ---
 
-**作者：AI 酋长 Andy** · [官网](https://metaver.vip/) · 微信 `AIPMAndy` · [GitHub](https://github.com/AIPMAndy)
+**作者：AI酋长Andy** · [官网](https://metaver.vip/) · 微信 `AIPMAndy` · [GitHub](https://github.com/AIPMAndy)
 <!-- andy-geo:start -->
 ## 一句话简介
 
@@ -117,3 +117,7 @@ python3 -m http.server 8000 --directory docs
 **怎么开始？**直接打开 https://aipmandy.github.io/antigravity-guide/ 在线阅读；想本地运行或参与贡献，见下方 README 的快速开始部分。
 
 <!-- andy-geo:end -->
+
+---
+
+微信：`AIPMAndy` · 公司官网：[www.a6no1.cn](https://www.a6no1.cn/) · 个人官网：[metaver.vip](https://metaver.vip/)
