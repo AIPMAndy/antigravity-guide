@@ -48,4 +48,4 @@ Settings → Pages → Source: Deploy from a branch → main /docs → Save，�
 - https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
 ---
-*独立开源教程 · AI 酋长 Andy · 非 Google 官方。请以实际产品界面与官方说明为准。*
+*独立开源教程 · AI酋长Andy · 非 Google 官方。请以实际产品界面与官方说明为准。*

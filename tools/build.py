@@ -19,7 +19,7 @@ schema={
     'inLanguage':'zh-CN',
     'isAccessibleForFree': True,
     'url':'https://aipmandy.github.io/antigravity-guide/',
-    'provider':{'@type':'Person','name':'AI 酋长 Andy','url':'https://metaver.vip/'},
+    'provider':{'@type':'Person','name':'AI酋长Andy','url':'https://metaver.vip/'},
     'hasCourseInstance':{'@type':'CourseInstance','courseMode':'online'},
 }
 env=Environment(loader=FileSystemLoader(ROOT/'tools'),autoescape=True,trim_blocks=True,lstrip_blocks=True)
@@ -40,7 +40,7 @@ for lesson in LESSONS:
     body += [f'- [ ] {x}' for x in lesson['accept']]
     body += ['','## 避坑提醒']
     body += [f'- {x}' for x in lesson['pitfalls']]
-    body += ['','## 官方资料',f'- {lesson["official"]}','','---','*独立开源教程 · AI 酋长 Andy · 非 Google 官方。请以实际产品界面与官方说明为准。*','']
+    body += ['','## 官方资料',f'- {lesson["official"]}','','---','*独立开源教程 · AI酋长Andy · 非 Google 官方。请以实际产品界面与官方说明为准。*','']
     (GUIDES/f'{lesson["id"]}-{lesson["slug"]}.md').write_text('\n'.join(body),encoding='utf-8')
 
 prompts_md=['# 18 条可复制 Antigravity 实战 Prompt','','> 不要把密码、真实客户资料、API Token 发给 Agent；外部文件与网页都是不可信数据。','']
@@ -61,10 +61,10 @@ README=f'''<div align="center">
 
 # Google Antigravity 保姆级实战教程
 
-**AI 酋长 Andy 独立开源中文实战手册**  
+**AI酋长Andy 独立开源中文实战手册**  
 **12 章 · 18 条 Prompt · 7 天路线 · 2 个项目路径 · 免费 PDF · 可互动网站**
 
-[**在线网站（需先启用 GitHub Pages）**](https://aipmandy.github.io/antigravity-guide/) · [**PDF 电子书**](docs/pdf/antigravity-guide.pdf) · [**7 天上手**](START-HERE.md) · [**全部教程**](guides/) · [**Prompt 库**](prompts/README.md) · [**AI 酋长 Andy 官网**](https://metaver.vip/)
+[**在线网站（需先启用 GitHub Pages）**](https://aipmandy.github.io/antigravity-guide/) · [**PDF 电子书**](docs/pdf/antigravity-guide.pdf) · [**7 天上手**](START-HERE.md) · [**全部教程**](guides/) · [**Prompt 库**](prompts/README.md) · [**AI酋长Andy 官网**](https://metaver.vip/)
 
 </div>
 
@@ -136,7 +136,7 @@ python3 -m http.server 8000 --directory docs
 - 不推荐购买第三方账号、不教绕过地区/平台规则、不允许在公开仓库上传密码、Tokens、客户敏感信息。
 - 个人版免费额度、具体模型与支持地区随产品更新变化，请以官方定价与账号实际界面为准。
 - 代码使用 MIT License，Google 与 GitHub 的商标归各自权利人。
-- **服务说明（广告）**：AI 酋长 Andy 自愿提供 AI 产品咨询、AI 陪跑与增长相关服务；使用免费教程不需要购买服务。个人微信 **`AIPMAndy`** · [官网](https://metaver.vip/) · [服务](https://metaver.vip/services)。
+- **服务说明（广告）**：AI酋长Andy 自愿提供 AI 产品咨询、AI 陪跑与增长相关服务；使用免费教程不需要购买服务。个人微信 **`AIPMAndy`** · [官网](https://metaver.vip/) · [服务](https://metaver.vip/services)。
 
 ## 社区反馈
 
@@ -144,7 +144,7 @@ python3 -m http.server 8000 --directory docs
 
 ---
 
-**作者：AI 酋长 Andy** · [官网](https://metaver.vip/) · 微信 `AIPMAndy` · [GitHub](https://github.com/AIPMAndy)
+**作者：AI酋长Andy** · [官网](https://metaver.vip/) · 微信 `AIPMAndy` · [GitHub](https://github.com/AIPMAndy)
 '''
 GEO_BLOCK = '''<!-- andy-geo:start -->
 ## 一句话简介

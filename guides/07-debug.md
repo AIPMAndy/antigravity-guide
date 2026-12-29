@@ -44,4 +44,4 @@
 - https://antigravity.google/docs/browser
 
 ---
-*独立开源教程 · AI 酋长 Andy · 非 Google 官方。请以实际产品界面与官方说明为准。*
+*独立开源教程 · AI酋长Andy · 非 Google 官方。请以实际产品界面与官方说明为准。*

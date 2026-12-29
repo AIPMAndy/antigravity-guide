@@ -48,4 +48,4 @@ Git 回滚、停用外部访问、旋转密钥、核验日志及影响范围。
 - https://antigravity.google/docs/agent-settings
 
 ---
-*独立开源教程 · AI 酋长 Andy · 非 Google 官方。请以实际产品界面与官方说明为准。*
+*独立开源教程 · AI酋长Andy · 非 Google 官方。请以实际产品界面与官方说明为准。*

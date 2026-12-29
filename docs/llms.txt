@@ -11,13 +11,13 @@
 
 ## 这是什么
 
-AI 酋长 Andy 独立开源中文实战手册  
+AI酋长Andy 独立开源中文实战手册  
 12 章 · 18 条 Prompt · 7 天路线 · 2 个项目路径 · 免费 PDF · 可互动网站
-在线网站（需先启用 GitHub Pages）https://aipmandy.github.io/antigravity-guide/ · PDF 电子书docs/pdf/antigravity-guide.pdf · 7 天上手START-HERE.md · 全部教程guides/ · Prompt 库prompts/README.md · AI 酋长 Andy 官网https://metaver.vip/
+在线网站（需先启用 GitHub Pages）https://aipmandy.github.io/antigravity-guide/ · PDF 电子书docs/pdf/antigravity-guide.pdf · 7 天上手START-HERE.md · 全部教程guides/ · Prompt 库prompts/README.md · AI酋长Andy 官网https://metaver.vip/
 
 ## 主要页面
 
-- [Antigravity 保姆级实战教程｜AI 酋长 Andy](https://aipmandy.github.io/antigravity-guide/)
+- [Antigravity 保姆级实战教程｜AI酋长Andy](https://aipmandy.github.io/antigravity-guide/)
 
 ## 内容目录
 

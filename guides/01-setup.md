@@ -44,4 +44,4 @@ Antigravity 是 Google 的 Agent 开发环境，有桌面应用、CLI、IDE 扩�
 - https://antigravity.google/docs/getting-started
 
 ---
-*独立开源教程 · AI 酋长 Andy · 非 Google 官方。请以实际产品界面与官方说明为准。*
+*独立开源教程 · AI酋长Andy · 非 Google 官方。请以实际产品界面与官方说明为准。*

@@ -47,7 +47,7 @@ class SiteTest(unittest.TestCase):
         self.assertNotIn('XMLHttpRequest',JS)
         self.assertIn('localStorage',JS)
     def test_authorship_and_disclosure(self):
-        self.assertIn('AI 酋长 Andy',HTML)
+        self.assertIn('AI酋长Andy',HTML)
         self.assertIn('非 Google 官方',HTML)
         self.assertIn('metaver.vip',HTML)
         self.assertIn('AIPMAndy',HTML)

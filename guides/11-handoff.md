@@ -48,4 +48,4 @@ README 包含启动命令、目录解释、如何更新、如何回滚、环境�
 - https://antigravity.google/docs/getting-started
 
 ---
-*独立开源教程 · AI 酋长 Andy · 非 Google 官方。请以实际产品界面与官方说明为准。*
+*独立开源教程 · AI酋长Andy · 非 Google 官方。请以实际产品界面与官方说明为准。*

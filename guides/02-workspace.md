@@ -44,4 +44,4 @@ Agent 的价值是自动操作，风险也来自自动操作。项目边界、�
 - https://antigravity.google/docs/agent-settings
 
 ---
-*独立开源教程 · AI 酋长 Andy · 非 Google 官方。请以实际产品界面与官方说明为准。*
+*独立开源教程 · AI酋长Andy · 非 Google 官方。请以实际产品界面与官方说明为准。*
