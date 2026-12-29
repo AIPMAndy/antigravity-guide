@@ -9,11 +9,24 @@
 - 语言：中文（zh-CN）
 - 最近更新：2026-11-24
 
+## 只读练习 · 怎样检查职位筛选器的匹配、空结果和重置？
+
+- [看简答与推导](https://aipmandy.github.io/antigravity-guide/#worked-example) · [Worked example](https://aipmandy.github.io/antigravity-guide/?lang=en#worked-example)
+- 模拟输入　对职位或城市做不分大小写的包含匹配。样本为 Designer/Milan、Data analyst/Lima、Editor/Oslo、Data engineer/Paris、Writer/Milan、Researcher/Rome、Data lead/Osaka、Producer/Bern、Developer/Lima、Planner/Tokyo。
+- 预期输出　在这 10 条样例中，搜索 DATA 有 3 条，搜索 Madrid 有 0 条，清空后恢复 10 条。
+- 例外与边界　先确认清单加载完整。数据没加载时记录加载失败，不能算作零匹配。只核对样例，不部署项目。
+- [英文原题](https://aipmandy.github.io/antigravity-guide/?lang=en#practice-check)　term = 3 · empty = 0 · all = 10
+- [延伸阅读 · 第 8 章 · 浏览器验收](https://aipmandy.github.io/antigravity-guide/?lang=zh#chapter-08) · [原始资料 · guides/08-verify.md](https://github.com/AIPMAndy/antigravity-guide/blob/main/guides/08-verify.md)
+- 只读核对以上示例即可，无需登录或上传材料。浏览器可填英文原题，选 Check answer 查看反馈，再用 Start over 重试。缺项先补齐。链接只定位公开内容，没有提交接口。
+- How do I test a job filter and its reset? Match any part of the title or city, ignoring case. Use Designer/Milan, Data analyst/Lima, Editor/Oslo, Data engineer/Paris, Writer/Milan, Researcher/Rome, Data lead/Osaka, Producer/Bern, Developer/Lima and Planner/Tokyo. DATA matches 3 of 10 jobs. Madrid matches 0. Clearing the filter restores all 10. Check that all rows loaded first. A failed load is an error, not an empty search. Test the sample only and do not deploy.
+- Read the sample without signing in. To check it locally in a browser, open the English exercise, complete each field and select Check answer. Use Start over to retry. No account actions or uploads.
+
 ## 这是什么
 
 AI酋长Andy 独立开源中文实战手册  
 12 章 · 18 条 Prompt · 7 天路线 · 2 个项目路径 · 免费 PDF · 可互动网站
-在线网站（需先启用 GitHub Pages）https://aipmandy.github.io/antigravity-guide/ · PDF 电子书docs/pdf/antigravity-guide.pdf · 7 天上手START-HERE.md · 全部教程guides/ · Prompt 库prompts/README.md · AI酋长Andy 官网https://metaver.vip/
+
+[在线练习](https://aipmandy.github.io/antigravity-guide/) · [PDF 电子书](https://aipmandy.github.io/antigravity-guide/pdf/antigravity-guide.pdf) · [7 天上手](https://github.com/AIPMAndy/antigravity-guide/blob/main/START-HERE.md) · [全部教程](https://github.com/AIPMAndy/antigravity-guide/tree/main/guides) · [Prompt 库](https://github.com/AIPMAndy/antigravity-guide/blob/main/prompts/README.md) · AI酋长Andy 官网https://metaver.vip/
 
 ## 主要页面
 

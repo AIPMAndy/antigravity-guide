@@ -24,6 +24,21 @@
 <meta name="twitter:title" content="Antigravity 实战教程 · 跟着 Agent 做网页和小工具｜Andy">
 <meta name="twitter:description" content="选择静态落地页或岗位筛选工具，从安装、任务书编写到浏览器验收。含 12 章独立教程、18 条指令与 7 天练习，非 Google 官方。">
 <meta name="twitter:image" content="https://aipmandy.github.io/antigravity-guide/field-cover.png">
+<style>
+html:has(#worked-example:target){scroll-behavior:auto}
+#worked-example{background:var(--sheet);color:var(--type);font-family:var(--bodyface);scroll-margin-top:1rem;overflow-wrap:anywhere}
+#worked-example .book-in{padding-block:clamp(22px,3vw,38px);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+#worked-example h2{color:inherit;margin:0 0 .5em;font:600 clamp(19px,2vw,25px)/1.4 var(--bookface);letter-spacing:-.01em}
+#worked-example p{margin:.45em 0 0;max-width:76ch;font:400 16px/1.7 var(--bodyface);color:inherit}
+#worked-example .example-note{font-size:14px;color:var(--book-muted)}
+#worked-example details{background:transparent;color:inherit;border:0;margin:6px 0 0;padding:0;box-shadow:none}
+#worked-example summary,#worked-example a{font:600 14px/1.45 var(--bodyface);color:var(--inkmark);cursor:pointer}
+#worked-example summary{display:list-item;min-height:44px;padding:12px 0;list-style:revert}
+#worked-example summary::after{content:none}
+#worked-example .example-refs{display:flex;gap:0 24px;flex-wrap:wrap;margin-top:8px}
+#worked-example a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#worked-example :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
 </head>
 <body>
 <a class="book-skip" href="#main"><span class="cn-text" lang="zh-CN">跳到正文</span><span class="en-text" lang="en">Skip to content</span></a>
@@ -150,6 +165,34 @@
       <button type="button" class="book-share"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 15l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3m-4-10 3-3a5 5 0 0 1 7 7l-3 3"/></svg><span class="cn-text" lang="zh-CN">分享链接</span><span class="en-text" lang="en">Share</span></button>
     </div>
   </div>
+  <section id="worked-example" tabindex="-1">
+    <div class="book-in">
+      <div class="cn-text" lang="zh-CN" itemscope itemtype="https://schema.org/Question">
+        <h2 itemprop="name">怎样检查职位筛选器的匹配、空结果和重置？</h2>
+        <div itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">在这 10 条样例中，搜索 DATA 有 3 条，搜索 Madrid 有 0 条，清空后恢复 10 条。</p>
+          <p class="example-note">先确认清单加载完整。数据没加载时记录加载失败，不能算作零匹配。只核对样例，不部署项目。</p>
+        </div>
+        <details><summary>查看模拟输入与出处</summary>
+          <p itemprop="text">对职位或城市做不分大小写的包含匹配。样本为 Designer/Milan、Data analyst/Lima、Editor/Oslo、Data engineer/Paris、Writer/Milan、Researcher/Rome、Data lead/Osaka、Producer/Bern、Developer/Lima、Planner/Tokyo。</p>
+          <div class="example-refs"><a itemprop="citation" href="?lang=zh#chapter-08">第 8 章 · 浏览器验收</a><a itemprop="citation" href="https://github.com/AIPMAndy/antigravity-guide/blob/main/guides/08-verify.md">查看原文</a><a itemprop="citation" href="?lang=en#practice-check">试做英文原题</a><a href="llms.txt">AI 导读</a></div>
+          <p class="example-note">互动原题需要启用脚本。也可直接按以上样例复核，无需登录。</p>
+        </details>
+      </div>
+      <div class="en-text" lang="en" itemscope itemtype="https://schema.org/Question">
+        <h2 itemprop="name">How do I test a job filter and its reset?</h2>
+        <div itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">DATA matches 3 of 10 jobs. Madrid matches 0. Clearing the filter restores all 10.</p>
+          <p class="example-note">Check that all rows loaded first. A failed load is an error, not an empty search. Test the sample only and do not deploy.</p>
+        </div>
+        <details><summary>Sample inputs and sources</summary>
+          <p itemprop="text">Match any part of the title or city, ignoring case. Use Designer/Milan, Data analyst/Lima, Editor/Oslo, Data engineer/Paris, Writer/Milan, Researcher/Rome, Data lead/Osaka, Producer/Bern, Developer/Lima and Planner/Tokyo.</p>
+          <div class="example-refs"><a itemprop="citation" href="?lang=zh#chapter-08">Chapter 8 · Testing (ZH)</a><a itemprop="citation" href="https://github.com/AIPMAndy/antigravity-guide/blob/main/guides/08-verify.md">Source notes (ZH)</a><a itemprop="citation" href="?lang=en#practice-check">Check your answer</a><a href="llms.txt">AI reading guide</a></div>
+          <p class="example-note">The interactive check requires JavaScript. You can also verify the example above by hand.</p>
+        </details>
+      </div>
+    </div>
+  </section>
   <section class="lessons-en en-text" lang="en" id="field-index">
       <div class="book-in">
         <div>
